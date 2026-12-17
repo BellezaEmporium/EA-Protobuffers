@@ -1,0 +1,542 @@
+// Reconstructed from generated parse/serialize/toString code in EADesktop.exe
+// file: rtm.proto
+
+syntax = "proto2";
+
+package com.ea.eadp.antelope.rtm.protocol;
+
+message AddressV1 {
+    optional int32 domain = 1 [default = 1];
+    optional string id = 2;
+    optional Player player = 3;
+}
+
+message AssignErrorV1 {
+    optional string worldName = 1;
+    optional int32 shardIndex = 2 [default = -1];
+}
+
+message ChannelMembershipChangeV1 {
+    optional int32 type = 1 [default = 1];
+    repeated PersonaV1 users = 2;
+    repeated PlayerInfo players = 3;
+}
+
+message ChannelMuteListV1 {
+    optional string channelId = 1;
+    repeated PersonaV1 mutedUsers = 2;
+    repeated MutedSetV1 mutedBy = 3;
+    repeated Player mutedPlayers = 4;
+}
+
+message ChannelV1 {
+    optional string channelId = 1;
+    optional string channelName = 2;
+    optional int32 type = 3 [default = 1];
+    optional int32 unreadMessageCount = 4;
+    optional TextMessageV1 lastMessageInfo = 5;
+    optional string lastReadTimestamp = 6;
+    optional string customProperties = 7;
+}
+
+message ChatChannelUpdateV1 {
+    optional string channelId = 1;
+    optional string lastReadTimestamp = 2;
+    optional string customProperties = 3;
+}
+
+message ChatChannelsRequestV1 {
+    optional bool includeUnreadMessageCount = 1;
+    optional bool includeLastMessageInfo = 2;
+}
+
+message ChatChannelsRequestV2 {
+    optional bool includeLastMessageInfo = 1;
+    optional bool includeUnreadMessageInfo = 2;
+    repeated int32 unreadMessageTypes = 3 [packed = true];
+    optional bool includeCustomProperties = 4;
+}
+
+message ChatChannelsV1 {
+    repeated ChannelV1 channels = 1;
+    repeated ChannelMuteListV1 muteList = 2;
+    optional string lastOnlineTimestamp = 3;
+}
+
+message ChatConnectedV1 {
+    optional PersonaV1 user = 1;
+    optional PlayerInfo players = 2;
+}
+
+message ChatDisconnectedV1 {
+    optional PersonaV1 user = 1;
+    optional PlayerInfo players = 2;
+}
+
+message ChatInitiateSuccessV1 {
+    optional ChannelV1 channel = 1;
+}
+
+message ChatInitiateV1 {
+    repeated string personaIds = 1;
+    repeated Player players = 2;
+}
+
+message ChatLeaveV1 {
+    optional string channelId = 1;
+}
+
+message ChatLeftV1 {
+    optional PersonaV1 user = 1;
+    optional PlayerInfo players = 2;
+}
+
+message ChatMembersRequestErrorV1 {
+    optional string channelId = 1;
+}
+
+message ChatMembersRequestV1 {
+    repeated string channelId = 1;
+    optional int32 channelType = 2 [default = 2];
+    optional int32 fromIndex = 3;
+    optional int32 pageSize = 4 [default = 25];
+}
+
+message ChatMembersV1 {
+    optional string channelId = 1;
+    repeated PersonaV1 users = 2;
+    optional int32 totalMemberCount = 3;
+    repeated PlayerInfo players = 4;
+}
+
+message ChatTypingEventRequestErrorV1 {
+    optional string channelId = 1;
+}
+
+message ChatTypingEventRequestV1 {
+    optional string channelId = 1;
+    optional int32 event = 2 [default = 1];
+    optional string customTypingEvent = 3;
+}
+
+message ChatTypingEventV1 {
+    optional int32 event = 1 [default = 1];
+    optional string customTypingEvent = 2;
+    optional Player fromPlayer = 3;
+    optional string fromDisplayName = 4;
+    optional string fromNickName = 5;
+}
+
+message ChatUserMutedV1 {
+    optional PersonaV1 mutedUser = 1;
+    optional PersonaV1 mutedByUser = 2;
+    optional PlayerInfo mutedPlayer = 3;
+    optional PlayerInfo mutedByPlayer = 4;
+}
+
+message ChatUserUnmutedV1 {
+    optional PersonaV1 unmutedUser = 1;
+    optional PersonaV1 unmutedByUser = 2;
+    optional PlayerInfo unmutedPlayer = 3;
+    optional PlayerInfo unmutedByPlayer = 4;
+}
+
+message Communication {
+    oneof body {
+        CommunicationV1 v1 = 1;
+    }
+}
+
+message CommunicationV1 {
+    optional string requestId = 1;
+    oneof message {
+        PresenceSubscribeV1 presenceSubscribe = 2;
+        PresenceUnsubscribeV1 presenceUnsubscribe = 3;
+        PresenceSubscriptionErrorV1 presenceSubscriptionError = 4;
+        PresenceUpdateV1 presenceUpdate = 5;
+        PresenceUpdateErrorV1 presenceUpdateError = 6;
+        PresenceV1 presence = 7;
+        NotificationV1 notification = 8;
+        ChatInitiateV1 chatInitiate = 9;
+        ChatLeaveV1 chatLeave = 10;
+        ChatMembersRequestV1 chatMembersRequest = 11;
+        ChatMembersV1 chatMembers = 12;
+        ErrorV1 error = 13;
+        ReconnectRequestV1 reconnectRequest = 14;
+        SuccessV1 success = 15;
+        PointToPointMessageV1 pointToPointMessage = 16;
+        ChatChannelsRequestV1 chatChannelsRequest = 17;
+        ChatChannelsV1 chatChannels = 18;
+        LoginRequestV1 loginRequest = 19;
+        HeartbeatV1 heartbeat = 20;
+        WorldChatAssignV1 worldChatAssign = 21;
+        WorldChatResponseV1 worldChatResponse = 22;
+        MuteUserV1 muteUser = 23;
+        UnmuteUserV1 unmuteUser = 24;
+        UserMembershipChangeV1 userMembershipChange = 25;
+        WorldChatConfigurationRequestV1 worldChatConfigurationRequestV1 = 26;
+        WorldChatConfigurationResponseV1 worldChatConfigurationResponse = 27;
+        WorldChatChannelsRequestV1 worldChatChannelsRequestV1 = 28;
+        WorldChatChannelsResponseV1 worldChatChannelsResponse = 29;
+        PromoteStickyMessageRequestV1 promoteStickyMessageRequest = 30;
+        RemoveStickyMessageRequestV1 removeStickyMessageRequest = 31;
+        FetchStickyMessagesRequestV1 fetchStickyMessagesRequest = 32;
+        StickyMessageResponseV1 stickyMessageResponse = 33;
+        GetRolesRequest rolesRequest = 34;
+        GetRolesResponse rolesResponse = 35;
+        UpdatePreferenceRequestV1 preferenceRequest = 36;
+        GetPreferenceRequestV1 getPreferenceRequest = 37;
+        GetPreferenceResponseV1 getPreferenceResponse = 38;
+        LoginRequestV2 loginRequestV2 = 39;
+        SessionNotificationV1 sessionNotification = 40;
+        ChatTypingEventRequestV1 chatTypingEventRequest = 41;
+        ChatChannelsRequestV2 chatChannelsRequestV2 = 42;
+        ChatChannelUpdateV1 chatChannelUpdate = 43;
+        ServerConfigRequestV1 serverConfigRequest = 44;
+        ServerConfigV1 serverConfig = 45;
+        LoginRequestV3 loginRequestV3 = 46;
+        SessionRequestV1 sessionRequestV1 = 47;
+        SessionResponseV1 sessionResponseV1 = 48;
+        SessionCleanupV1 sessionCleanupV1 = 49;
+    }
+}
+
+message CustomMessage {
+    optional string type = 1;
+    optional string payload = 2;
+    optional string payloadType = 3;
+}
+
+message ErrorV1 {
+    optional string errorCode = 1;
+    optional string errorMessage = 2;
+    oneof details {
+        ChatMembersRequestErrorV1 chatMembersRequestError = 3;
+        ValidationErrorV1 validationError = 4;
+        AssignErrorV1 assignError = 5;
+        ChatTypingEventRequestErrorV1 chatTypingEventRequestError = 6;
+        LoginErrorV1 loginError = 7;
+    }
+}
+
+message FetchStickyMessagesRequestV1 {
+    optional string channelId = 1;
+}
+
+message FieldViolationV1 {
+    optional string fieldName = 1;
+    optional string violationMessage = 2;
+}
+
+message GetPreferenceRequestV1 {
+}
+
+message GetPreferenceResponseV1 {
+    optional TranslationPreferenceV1 translationPreference = 1;
+}
+
+message GetRolesRequest {
+}
+
+message GetRolesResponse {
+    repeated int32 roles = 1 [packed = true];
+}
+
+message HeartbeatV1 {
+}
+
+message LoginErrorV1 {
+    repeated SessionV1 connectedSessions = 1;
+}
+
+message LoginRequestV1 {
+    optional string token = 1;
+    optional bool reconnect = 2;
+    optional bool heartbeat = 3;
+}
+
+message LoginRequestV2 {
+    optional string token = 1;
+    optional bool reconnect = 2;
+    optional bool heartbeat = 3;
+    optional int32 userType = 4 [default = 1];
+    optional string productId = 5;
+    optional bool singleSessionForceLogout = 6 [default = true];
+}
+
+message LoginRequestV3 {
+    optional string token = 1;
+    optional bool reconnect = 2;
+    optional bool heartbeat = 3;
+    optional int32 userType = 4 [default = 1];
+    optional string productId = 5;
+    optional int32 platform = 6 [default = 1];
+    optional string clientVersion = 7;
+    optional string sessionKey = 8;
+    optional string forceDisconnectSessionKey = 9;
+}
+
+message LoginV2Success {
+    optional string sessionKey = 1;
+}
+
+message LoginV3Response {
+    optional string sessionKey = 1;
+    repeated SessionV1 connectedSessions = 2;
+}
+
+message MuteUserV1 {
+    optional string channelId = 1;
+    optional string personaId = 2;
+    optional Player player = 3;
+}
+
+message MutedSetV1 {
+    repeated int32 mutedBy = 1 [packed = true];
+}
+
+message NotificationV1 {
+    optional string type = 1;
+    optional string payload = 2;
+}
+
+message PersonaV1 {
+    optional string personaId = 1;
+    optional string displayName = 2;
+    optional string nickName = 3;
+}
+
+message Player {
+    optional string playerId = 1;
+    optional string productId = 2;
+}
+
+message PlayerInfo {
+    optional Player player = 1;
+    optional string displayName = 2;
+    optional string nickName = 3;
+}
+
+message PointToPointMessageV1 {
+    optional AddressV1 from = 1;
+    optional AddressV1 to = 2;
+    oneof payload {
+        CustomMessage customMessage = 3;
+    }
+}
+
+message PresenceSubscribeV1 {
+    repeated string personaId = 1;
+    repeated Player players = 2;
+}
+
+message PresenceSubscriptionErrorV1 {
+    optional string personaId = 1;
+    optional string errorCode = 2;
+    optional string errorMessage = 3;
+    optional Player player = 4;
+}
+
+message PresenceUnsubscribeV1 {
+    repeated string personaId = 1;
+    repeated Player players = 2;
+}
+
+message PresenceUpdateErrorV1 {
+    optional string errorCode = 1;
+    optional string errorMessage = 2;
+}
+
+message PresenceUpdateV1 {
+    optional string status = 1;
+    optional int32 basicPresenceType = 2 [default = 1];
+    optional string userDefinedPresence = 3;
+    optional RichPresenceV1 richPresence = 4;
+}
+
+message PresenceV1 {
+    optional string personaId = 1;
+    optional string status = 2;
+    optional string timestamp = 3;
+    optional Player player = 4;
+    optional int32 basicPresenceType = 5 [default = 1];
+    optional string userDefinedPresence = 6;
+    optional RichPresenceV1 richPresence = 7;
+    optional string sessionKey = 8;
+    optional string clientVersion = 9;
+    optional int32 platform = 10 [default = 1];
+}
+
+message PromoteStickyMessageRequestV1 {
+    optional string channelId = 1;
+    optional string messageId = 2;
+    optional string timestamp = 3;
+    optional int32 index = 4;
+}
+
+message RateLimitConfigV1 {
+    optional double channelUpdateLimit = 1;
+    optional double typingEventLimit = 2;
+}
+
+message ReconnectRequestV1 {
+    optional string sessionKey = 1;
+}
+
+message RemoveStickyMessageRequestV1 {
+    optional string channelId = 1;
+    optional int32 index = 2 [default = -1];
+}
+
+message RichPresenceV1 {
+    optional string game = 1;
+    optional int32 platform = 2 [default = 1];
+    optional string gameModeType = 3;
+    optional string gameMode = 4;
+    optional string gameSessionData = 5;
+    optional int32 richPresenceType = 6 [default = 1];
+    optional string startTimestamp = 7;
+    optional string endTimestamp = 8;
+    optional string customRichPresenceData = 9;
+}
+
+message ServerConfigRequestV1 {
+}
+
+message ServerConfigV1 {
+    optional RateLimitConfigV1 rateLimitConfig = 1;
+}
+
+message SessionCleanupV1 {
+    optional string sessionKey = 1;
+}
+
+message SessionNotificationV1 {
+    optional int32 type = 1 [default = 1];
+    optional string message = 2;
+    optional int32 platform = 3 [default = 1];
+    optional int32 sessionLimitRemaining = 4;
+    optional SessionV1 connectedSessions = 5;
+}
+
+message SessionRequestV1 {
+}
+
+message SessionResponseV1 {
+    repeated SessionV1 connectedSessions = 1;
+}
+
+message SessionV1 {
+    optional string sessionKey = 1;
+    optional int32 platform = 2 [default = 1];
+    optional string clientVersion = 3;
+    optional string timestamp = 4;
+}
+
+message StickyMessageChangedV1 {
+    optional int32 stickyMessageChangeType = 1 [default = 1];
+    optional StickyMessageV1 stickyMessage = 2;
+    optional int32 index = 3;
+}
+
+message StickyMessageResponseV1 {
+    optional string channelId = 1;
+    repeated StickyMessageV1 message = 2;
+}
+
+message StickyMessageV1 {
+    optional string stickyAuthorPersonaId = 1;
+    optional string stickyAuthorDisplayName = 2;
+    optional string timestamp = 3;
+    optional TextMessageV1 textMessage = 4;
+    optional string messageId = 5;
+    optional string stickyAuthorNickName = 6;
+}
+
+message SuccessV1 {
+    oneof result {
+        LoginV2Success loginV2Success = 1;
+        ChatInitiateSuccessV1 chatInitiateSuccess = 2;
+        LoginV3Response loginV3Response = 3;
+    }
+}
+
+message TextMessageV1 {
+    optional string fromPersonaId = 1;
+    optional string fromDisplayName = 2;
+    optional string timestamp = 3;
+    optional string text = 4;
+    optional string originalText = 5;
+    optional Player player = 6;
+    optional string fromNickName = 7;
+}
+
+message TranslationPreferenceV1 {
+    optional bool autoTranslate = 1;
+    optional string language = 2;
+}
+
+message UnmuteUserV1 {
+    optional string channelId = 1;
+    optional string personaId = 2;
+    optional Player player = 3;
+}
+
+message UpdatePreferenceRequestV1 {
+    oneof preference {
+        TranslationPreferenceV1 translation = 1;
+    }
+}
+
+message UserMembershipChangeV1 {
+    optional int32 type = 1 [default = 1];
+    optional ChannelV1 channel = 2;
+}
+
+message ValidationErrorV1 {
+    repeated FieldViolationV1 fieldViolation = 1;
+}
+
+message WorldChatAssignV1 {
+    optional string worldName = 1;
+    optional int32 shardIndex = 2 [default = -1];
+}
+
+message WorldChatChannelsRequestV1 {
+    optional string worldName = 1;
+    optional int32 fromIndex = 2;
+    optional int32 pageSize = 3 [default = 10];
+}
+
+message WorldChatChannelsResponseV1 {
+    optional string worldName = 1;
+    repeated WorldChatShard shard = 2;
+    optional int32 totalShardCount = 3;
+}
+
+message WorldChatConfigurationRequestV1 {
+}
+
+message WorldChatConfigurationResponseV1 {
+    optional int32 remainingDailyShardSwitchCount = 1;
+    optional int32 maxShards = 2;
+    optional int32 maxShardSize = 3;
+    optional int32 maxWorldNamesPerGame = 4;
+    optional int32 maxDailyShardSwitchCount = 5;
+}
+
+message WorldChatResponseV1 {
+    optional string channelId = 1;
+    optional int32 remainingDailyShardSwitchCount = 2;
+    optional int32 shardIndex = 3;
+    optional string worldName = 4;
+    optional string previousChannelId = 5;
+    optional int32 previousShardIndex = 6;
+    repeated ChannelMuteListV1 muteList = 7;
+    optional string channelName = 8;
+}
+
+message WorldChatShard {
+    optional int32 index = 1;
+    optional int32 size = 2;
+}

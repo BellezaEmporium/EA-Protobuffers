@@ -1,0 +1,183 @@
+// Reconstructed from generated parse/serialize/toString code in EADesktop.exe
+// file: antelope.proto
+
+syntax = "proto2";
+
+package com.ea.eadp.antelope.protocol;
+
+import "rtm.proto";
+
+message BinaryMessage {
+    optional string fromPersonaId = 1;
+    optional string fromDisplayName = 2;
+    optional bytes blob = 3;
+    optional Player fromPlayer = 4;
+    optional string fromNickName = 5;
+}
+
+message Channel {
+    optional string channelId = 1;
+    optional string channelName = 2;
+    optional int32 type = 3 [default = 1];
+}
+
+message ChannelMessage {
+    optional string messageId = 1;
+    optional string channelId = 2;
+    optional string timestamp = 3;
+    optional int32 type = 4 [default = 1];
+    oneof content {
+        TextMessage textMessage = 5;
+        BinaryMessage binaryMessage = 6;
+        GroupMembershipChange membershipChange = 7;
+        .com.ea.eadp.antelope.rtm.protocol.ChatConnectedV1 chatConnected = 8;
+        .com.ea.eadp.antelope.rtm.protocol.ChatDisconnectedV1 chatDisconnected = 9;
+        .com.ea.eadp.antelope.rtm.protocol.ChatLeftV1 chatLeft = 10;
+        .com.ea.eadp.antelope.rtm.protocol.CustomMessage customMessage = 11;
+        .com.ea.eadp.antelope.rtm.protocol.ChatUserMutedV1 chatUserMuted = 12;
+        .com.ea.eadp.antelope.rtm.protocol.ChatUserUnmutedV1 chatUserUnmuted = 13;
+        .com.ea.eadp.antelope.rtm.protocol.ChannelMembershipChangeV1 channelMembershipChange = 14;
+        .com.ea.eadp.antelope.rtm.protocol.StickyMessageChangedV1 stickyMessageChanged = 15;
+        .com.ea.eadp.antelope.rtm.protocol.ChatTypingEventV1 chatTypingEvent = 16;
+    }
+}
+
+message ChannelMuteList {
+    optional string channelId = 1;
+    repeated MutedUser mutedUsers = 2;
+}
+
+message Communication {
+    optional Header header = 1;
+    oneof body {
+        LoginRequest loginRequest = 2;
+        LoginResponse loginResponse = 3;
+        PublishTextRequest publishTextRequest = 4;
+        PublishBinaryRequest publishBinaryRequest = 5;
+        PublishResponse publishResponse = 6;
+        ChannelMessage channelMessage = 7;
+        SubscribeRequest subscribeRequest = 8;
+        SubscribeResponse subscribeResponse = 9;
+        UnsubscribeRequest unsubscribeRequest = 10;
+        UnsubscribeResponse unsubscribeResponse = 11;
+        HistoryRequest historyRequest = 12;
+        HistoryResponse historyResponse = 13;
+        LogoutRequest logoutRequest = 14;
+    }
+}
+
+message GroupMembershipChange {
+    optional string targetPersonaId = 1;
+    optional string targetDisplayName = 2;
+    optional string initiatorPersonaId = 3;
+    optional string initiatorDisplayName = 4;
+    optional int32 type = 5 [default = 1];
+    optional Player targetPlayer = 6;
+    optional Player initiatingPLayer = 7;
+    optional string targetNickName = 8;
+    optional string initiatorNickName = 9;
+}
+
+message Header {
+    optional int32 type = 1 [default = 1];
+    optional string requestId = 2;
+}
+
+message HistoryRequest {
+    optional string channelId = 1;
+    optional string timestamp = 2;
+    optional int32 recordCount = 3;
+    optional string primaryFilterType = 4;
+    optional string secondaryFilterType = 5;
+}
+
+message HistoryResponse {
+    optional string channelId = 1;
+    optional bool success = 2;
+    repeated ChannelMessage messages = 3;
+    optional string errorCode = 4;
+    optional string errorMessage = 5;
+}
+
+message LoginRequest {
+    optional string token = 1;
+    optional bool reconnect = 2;
+    optional bool heartbeat = 3;
+}
+
+message LoginResponse {
+    optional bool success = 1;
+    repeated Channel channels = 2;
+    repeated ChannelMuteList muteList = 3;
+    optional string errorCode = 4;
+    optional string errorMessage = 5;
+}
+
+message LogoutRequest {
+}
+
+message MutedUser {
+    optional string personaId = 1;
+    repeated int32 mutedBy = 2 [packed = true];
+}
+
+message MutedUserV1 {
+    optional string personaId = 1;
+    repeated int32 mutedBy = 2 [packed = true];
+    optional Player player = 3;
+}
+
+message Player {
+    optional string playerId = 1;
+    optional string productId = 4;
+}
+
+message PublishBinaryRequest {
+    optional string channelId = 1;
+    optional bytes blob = 2;
+}
+
+message PublishResponse {
+    optional bool success = 1;
+    optional string errorCode = 2;
+    optional string errorMessage = 3;
+}
+
+message PublishTextRequest {
+    optional string channelId = 1;
+    optional string text = 2;
+    optional int32 messageType = 3 [default = 1];
+    optional int32 index = 4;
+}
+
+message SubscribeRequest {
+    optional string channelId = 1;
+}
+
+message SubscribeResponse {
+    optional string channelId = 1;
+    optional bool success = 2;
+    optional string errorCode = 3;
+    optional string errorMessage = 4;
+    repeated MutedUserV1 mutedUsers = 5;
+}
+
+message TextMessage {
+    optional string fromPersonaId = 1;
+    optional string fromDisplayName = 2;
+    optional string text = 3;
+    optional string originalText = 4;
+    optional Player fromPlayer = 5;
+    optional string fromNickName = 6;
+}
+
+message UnsubscribeRequest {
+    optional string channelId = 1;
+}
+
+message UnsubscribeResponse {
+    optional string channelId = 1;
+    optional bool success = 2;
+    optional string errorCode = 3;
+    optional string errorMessage = 4;
+}
